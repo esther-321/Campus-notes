@@ -17,7 +17,9 @@ app.use(express.json());
 
 // Configure student login sessions
 app.use(session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.NODE_ENV === 'test'
+    ? 'campus-notes-test-only-secret'
+    : process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
