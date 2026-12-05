@@ -63,20 +63,14 @@ pipeline {
 
         // STAGE 4: CHECK DOCKER ACCESS
         stage('Docker Environment Check') {
-            steps {
-                echo 'Checking Docker availability from Jenkins...'
-
-                bat 'where docker'
-
-                echo 'Checking Docker Engine connection...'
-                bat 'docker version'
-
-                echo 'Checking Docker Compose...'
-                bat 'docker compose version'
-
-                echo 'Docker environment check completed successfully!'
-            }
-        }
+    steps {
+        echo 'Checking Docker using its full executable path...'
+        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" version'
+        echo 'Checking Docker Compose...'
+        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" compose version'
+        echo 'Docker environment check completed successfully!'
+    }
+}
     }
 
     post {
