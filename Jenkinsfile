@@ -49,23 +49,43 @@ pipeline {
                 echo 'All automated tests completed successfully!'
             }
         }
+
         // STAGE 3: STATIC APPLICATION SECURITY TESTING
         stage('SAST Security Scan') {
             steps {
                 echo 'Starting SAST security scan...'
+
                 bat 'npm run security'
+
                 echo 'SAST security scan completed successfully!'
+            }
+        }
+
+        // STAGE 4: CHECK DOCKER ACCESS
+        stage('Docker Environment Check') {
+            steps {
+                echo 'Checking Docker availability from Jenkins...'
+
+                bat 'where docker'
+
+                echo 'Checking Docker Engine connection...'
+                bat 'docker version'
+
+                echo 'Checking Docker Compose...'
+                bat 'docker compose version'
+
+                echo 'Docker environment check completed successfully!'
             }
         }
     }
 
-       post {
+    post {
         success {
-            echo 'BUILD, TESTS AND SECURITY SCAN SUCCESSFUL!'
+            echo 'BUILD, TESTS, SAST AND DOCKER CHECK SUCCESSFUL!'
         }
 
         failure {
-            echo 'BUILD, TESTS OR SECURITY SCAN FAILED. Please check the Console Output.'
+            echo 'PIPELINE FAILED. Please check the Console Output.'
         }
     }
 }
