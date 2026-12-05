@@ -59,13 +59,13 @@ pipeline {
         }
     }
 
-    post {
+       post {
         success {
-            echo 'BUILD, TESTS AND SECURITY SCAN SUCCESSFUL!''
+            echo 'BUILD, TESTS AND SECURITY SCAN SUCCESSFUL!'
         }
 
         failure {
-           echo 'BUILD, TESTS OR SECURITY SCAN FAILED. Please check the Console Output.''
+            echo 'BUILD, TESTS OR SECURITY SCAN FAILED. Please check the Console Output.'
         }
     }
 }
