@@ -7,6 +7,7 @@ pipeline {
     }
 
     stages {
+        // STAGE 1: BUILD
         stage('Build') {
             steps {
                 echo 'Starting Campus-notes Build Stage...'
@@ -32,19 +33,31 @@ pipeline {
                 bat 'node --check routes/auth.js'
                 bat 'node --check routes/notes.js'
                 bat 'node --check config/db.js'
+                bat 'node --check utils/validation.js'
 
                 echo 'Campus-notes Build Stage completed successfully!'
+            }
+        }
+
+        // STAGE 2: AUTOMATED TESTING
+        stage('Test') {
+            steps {
+                echo 'Starting automated tests...'
+
+                bat 'npm test'
+
+                echo 'All automated tests completed successfully!'
             }
         }
     }
 
     post {
         success {
-            echo 'BUILD SUCCESSFUL!'
+            echo 'BUILD AND TESTS SUCCESSFUL!'
         }
 
         failure {
-            echo 'BUILD FAILED. Please check the Console Output.'
+            echo 'BUILD OR TESTS FAILED. Please check the Console Output.'
         }
     }
 }

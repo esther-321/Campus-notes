@@ -4,6 +4,13 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const db = require('../config/db');
 
+// Import validation functions
+const {
+    hasRegistrationFields,
+    isPasswordLongEnough,
+    normalizeEmail
+} = require('../utils/validation');
+
 const router = express.Router();
 
 // STUDENT REGISTRATION
@@ -11,19 +18,22 @@ router.post('/register', async (req, res) => {
     try {
         const { fullName, email, password } = req.body;
 
-        if (!fullName || !email || !password) {
+        // Check that all required fields are provided
+        if (!hasRegistrationFields({ fullName, email, password })) {
             return res.status(400).json({
                 message: 'Please fill in all fields.'
             });
         }
 
-        if (password.length < 6) {
+        // Check password length
+        if (!isPasswordLongEnough(password)) {
             return res.status(400).json({
                 message: 'Password must contain at least 6 characters.'
             });
         }
 
-        const cleanEmail = email.trim().toLowerCase();
+        // Normalize email address
+        const cleanEmail = normalizeEmail(email);
 
         const [existingStudents] = await db.promise().execute(
             'SELECT student_id FROM students WHERE email = ?',
@@ -67,13 +77,15 @@ router.post('/login', async (req, res) => {
     try {
         const { email, password } = req.body;
 
+        // Check that email and password are provided
         if (!email || !password) {
             return res.status(400).json({
                 message: 'Please enter email and password.'
             });
         }
 
-        const cleanEmail = email.trim().toLowerCase();
+        // Normalize email address
+        const cleanEmail = normalizeEmail(email);
 
         const [students] = await db.promise().execute(
             'SELECT student_id, full_name, email, password FROM students WHERE email = ?',

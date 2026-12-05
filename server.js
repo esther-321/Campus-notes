@@ -35,9 +35,14 @@ app.use(express.static('public'));
 app.use('/api/auth', require('./routes/auth'));
 // Connect student notes routes
 app.use('/api/notes', require('./routes/notes'));
-// Start the server
-const PORT = 3000;
+// Start the server only when this file is run directly
+if (require.main === module) {
+    const PORT = 3000;
 
-app.listen(PORT, () => {
-    console.log(`Campus Notes server running at http://localhost:${PORT}`);
-});
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Campus Notes server running at http://localhost:${PORT}`);
+    });
+}
+
+// Export the application for automated testing
+module.exports = app;

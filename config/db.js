@@ -1,23 +1,41 @@
 
+// Import MySQL
 const mysql = require('mysql2');
 
-// Create connection to MySQL database
-const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: process.env.DB_PASSWORD,
-    database: 'campus_notes'
-});
+// During automated tests, do not create a real database connection
+if (process.env.NODE_ENV === 'test') {
+    const db = {
+        promise() {
+            return {
+                async execute() {
+                    throw new Error('Database access is disabled during automated tests.');
+                }
+            };
+        }
+    };
 
-// Test the database connection
-db.connect((err) => {
-    if (err) {
-        console.error('Database connection failed:', err.message);
-        return;
-    }
+    module.exports = db;
 
-    console.log('Connected to Campus Notes database successfully!');
-});
+} else {
+    // Create the real database connection
+    const db = mysql.createConnection({
+        host: process.env.DB_HOST || 'localhost',
+        user: 'root',
+        password: process.env.DB_PASSWORD,
+        database: 'campus_notes',
+        allowPublicKeyRetrieval: true
+    });
 
-// Make the connection available to other files
-module.exports = db;
+    // Connect to MySQL
+    db.connect((err) => {
+        if (err) {
+            console.error('Database connection failed:', err.message);
+            return;
+        }
+
+        console.log('Connected to Campus Notes database successfully!');
+    });
+
+    // Export the real database connection
+    module.exports = db;
+}
