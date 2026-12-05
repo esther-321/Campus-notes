@@ -311,14 +311,19 @@ function showPage(pageId) {
 
     selectedPage.classList.remove("hidden");
 
-    const titles = {
-        dashboardPage: "Dashboard",
-        createPage: "Create Academic Note",
-        notesPage: "View Academic Notes"
-    };
+       // Store page titles safely using a Map
+    const titles = new Map([
+        ["dashboardPage", "Dashboard"],
+        ["createPage", "Create Academic Note"],
+        ["notesPage", "View Academic Notes"]
+    ]);
 
-    pageHeading.textContent = titles[pageId];
+    // Get the title for the selected page
+    const title = titles.get(pageId);
 
+    if (title) {
+        pageHeading.textContent = title;
+    }
     document.querySelectorAll(".nav-link").forEach(button => {
 
         button.classList.toggle(

@@ -49,15 +49,23 @@ pipeline {
                 echo 'All automated tests completed successfully!'
             }
         }
+        // STAGE 3: STATIC APPLICATION SECURITY TESTING
+        stage('SAST Security Scan') {
+            steps {
+                echo 'Starting SAST security scan...'
+                bat 'npm run security'
+                echo 'SAST security scan completed successfully!'
+            }
+        }
     }
 
     post {
         success {
-            echo 'BUILD AND TESTS SUCCESSFUL!'
+            echo 'BUILD, TESTS AND SECURITY SCAN SUCCESSFUL!''
         }
 
         failure {
-            echo 'BUILD OR TESTS FAILED. Please check the Console Output.'
+           echo 'BUILD, TESTS OR SECURITY SCAN FAILED. Please check the Console Output.''
         }
     }
 }
