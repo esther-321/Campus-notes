@@ -63,11 +63,12 @@ pipeline {
 
         // STAGE 4: CHECK DOCKER ACCESS
       
+
 stage('Docker Environment Check') {
     steps {
-        echo 'Checking Docker Engine using desktop-linux context...'
+        echo 'Checking Docker Engine through Docker Desktop pipe...'
 
-        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --context desktop-linux version'
+        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --host npipe:////./pipe/dockerDesktopLinuxEngine version'
 
         echo 'Checking Docker Compose...'
 
@@ -76,6 +77,7 @@ stage('Docker Environment Check') {
         echo 'Docker environment check completed successfully!'
     }
 }
+
 
     }
 
