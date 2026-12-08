@@ -65,10 +65,12 @@ pipeline {
       
 stage('Docker Environment Check') {
     steps {
-        echo 'Checking Docker Engine...'
-        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" version'
+        echo 'Checking Docker Engine using desktop-linux context...'
+
+        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --context desktop-linux version'
 
         echo 'Checking Docker Compose...'
+
         bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker-compose.exe" version'
 
         echo 'Docker environment check completed successfully!'
