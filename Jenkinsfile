@@ -78,6 +78,26 @@ stage('Docker Environment Check') {
     }
 }
 
+        // STAGE 5: DEPLOY APPLICATION
+        stage('Deploy to Docker Compose') {
+            steps {
+                echo 'Starting Campus Notes deployment...'
+
+                withCredentials([
+                    string(credentialsId: 'db_password', variable: 'DB_PASSWORD'),
+                    string(credentialsId: 'session_secret', variable: 'SESSION_SECRET')
+                ]) {
+                    bat '''
+                        set DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine
+                        "C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker-compose.exe" -p campus-notes up -d --build
+                    '''
+                }
+
+                echo 'Campus Notes deployment completed!'
+            }
+        }
+
+
 
     }
 
