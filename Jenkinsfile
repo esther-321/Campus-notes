@@ -62,15 +62,19 @@ pipeline {
         }
 
         // STAGE 4: CHECK DOCKER ACCESS
-        stage('Docker Environment Check') {
+      
+stage('Docker Environment Check') {
     steps {
-        echo 'Checking Docker using its full executable path...'
+        echo 'Checking Docker Engine...'
         bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" version'
+
         echo 'Checking Docker Compose...'
-        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" compose version'
+        bat '"C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker-compose.exe" version'
+
         echo 'Docker environment check completed successfully!'
     }
 }
+
     }
 
     post {
